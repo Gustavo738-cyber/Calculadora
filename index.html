@@ -3,118 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora</title>
+    <title>Calculadora 3.0</title>
     <style>
-        *{
-            margin: 0;
-            padding: 0; /*distância dos elementos para a borda*/
-        }
-        .fundo{
-            background-image: linear-gradient( black, crimson);/*esse vermelho dahora, e height é o tanto que ocupa da div*/
-            height: 100vh;
-            color:white;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-        .calculadora{
-            position: absolute;
-            background-color:black;
-            top: 50%; /*esse top left transform serve pra deixar no centro*/
-            left: 50%;
-            transform: translate(-50%,-50%);
-            border-radius: 5px; /*esse é o quanto vc quer a borda redonda, e padding é a distância dos elementos para a borda*/
-            padding: 5px;    
+        body{
+           height: 100vh;            
         }
         .botao{
-            width: 50px; ;
+            width: 50px;
             height: 50px;
-            font-size: 25px;
-            color: white;
-            background-color: rgb(31,31,31);
-            border: none;
-            margin: 3px;
         }
-        .botao:hover{
-            background-color: black;
+        .botao0{
+            width: 106px;
+            height: 50px;
+        }
+        .botaoresultado{
+            width: 50px;
+            height: 106px;
+        }
+        .calculadora{
+            background-color: rgb(0, 0, 0);
+            top: 50%;
+            left: 50%;
+            position: absolute;
+            transform: translate(-50%,-50%);
+            padding: 5px;
+            border-radius:5px ;
+            
         }
         #resultado{
-            background-color: white ;
-            width: 206px;
+            width: 264px;
             height: 30px;
-            margin: 5px;
+            justify-content: center;
+            display: flex;
             text-align: right;
-            font-size: 25px;
-            color:black;
-            padding: 5px;           
         }
-
     </style>
 </head>
 <body>
-    <div class="fundo">
-        <h1>Gustavo P.</h1>
-        <div class="calculadora">
-            <h1>Calculadora</h1>
-            <input id=resultado  disabled><!--é aqui que fica aquela parte de mostrar o resultado-->
-            <table><!--tabela-->
-                <tr><!--linha de tabela-->
-                    <td><button class="botao" onclick="clean()">C</button></td><!--diz que é um bloco da tabela, que é um botão, e o conteúdo-->
-                    <td><button class="botao" onclick="back()"><</button></td><!--esse vermelho é normal-->
-                    <td><button class="botao" onclick="insert('/')">/</button></td>
-                    <td><button class="botao" onclick="insert('*')">X</button></td>
-                </tr>
-                <tr>
-                    <td><button class="botao" onclick="insert('7')">7</button></td> <!--esse onclick quer dizer que quando você clicar vai inserir o número 7, faz parte do script mais para baixo-->
-                    <td><button class="botao" onclick="insert('8')">8</button></td>
-                    <td><button class="botao" onclick="insert('9')">9</button></td>
-                    <td><button class="botao" onclick="insert('-')">-</button></td>
-                </tr>
-                <tr>
-                    <td><button class="botao" onclick="insert('4')">4</button></td>
-                    <td><button class="botao" onclick="insert('5')">5</button></td>
-                    <td><button class="botao" onclick="insert('6')">6</button></td>
-                    <td><button class="botao" onclick="insert('+')">+</button></td>
-                </tr>
-                <tr>
-                    <td><button class="botao" onclick="insert('1')">1</button></td>
-                    <td><button class="botao" onclick="insert('2')">2</button></td>
-                    <td><button class="botao" onclick="insert('3')">3</button></td>
-                    <td rowspan="2" ><button class="botao" style="height: 106px" onclick="calcular()">=</button></td> <!--esse style aí aumenta o tamanho do =, tem um assim no 0, logo abaixo-->
-                </tr>
-                <tr>
-                    <td colspan="2"><button class="botao" style="width: 106px " onclick="insert('0')">0</button></td>
-                    <td><button class="botao" onclick="insert('.')">.</button></td>
-                </tr>
-            </table>
-        </div>
-    </div> 
+    <h1>Bem vindo à calculadora 3.0</h1>
+    <div class="calculadora">
+        <input id="resultado">
+        <table>
+            <tr>
+                <td><button class="botao" onclick="clean()">C</button></td>
+                <td><button class="botao" onclick="deletar()">←</button></td>
+                <td><button class="botao" onclick="raiz()">√</button></td>
+                <td><button class="botao" onclick="insert('/')">/</button></td>
+                <td rowspan="2"><button class="botaoresultado" onclick="calcular()">=</button></td>
+            </tr>
+            <tr>
+                <td><button class="botao" onclick="insert('7')">7</button></td>
+                <td><button class="botao" onclick="insert('8')">8</button></td>
+                <td><button class="botao" onclick="insert('9')">9</button></td>
+                <td><button class="botao" onclick="insert('*')">x</button></td>
+            </tr>
+             <tr>
+                <td><button class="botao" onclick="insert('4')">4</button></td>
+                <td><button class="botao" onclick="insert('5')">5</button></td>
+                <td><button class="botao" onclick="insert('6')">6</button></td>
+                <td><button class="botao" onclick="insert('-')">-</button></td>
+                <td><button class="botao" onclick="insert('(')">(</button></td>
+
+            </tr>
+            <tr>
+                <td><button class="botao" onclick="insert('1')">1</button></td>
+                <td><button class="botao" onclick="insert('2')">2</button></td>
+                <td><button class="botao" onclick="insert('3')">3</button></td>
+                <td><button class="botao" onclick="insert('+')">+</button></td>
+                <td><button class="botao" onclick="insert(')')">)</button></td>
+            </tr>
+             <tr>
+                <td><button class="botao" onclick="invertesinal()">+/-</button></td>
+                <td colspan="2"><button class="botao0" onclick="insert('0')" style: width="106px">0</button></td>
+                <td><button class="botao" onclick="insert('.')">.</button></td>
+                <td><button class="botao" onclick="aoquadrado()">x²</button></td>
+            </tr>
+        </table>
+    </div>
     <script>
-function insert(num)
-{
-    var numero = document.getElementById('resultado').value;
-    document.getElementById('resultado').value = numero + num;
-}
-
-function clean()
-{
+        function insert(num){
+            var numero = document.getElementById('resultado').value;
+            document.getElementById('resultado').value = numero + num;
+        }
+        function clean(){
     document.getElementById('resultado').value = "";
-}
-
-function back()
-{
-    var resultado = document.getElementById('resultado').value;
-    document.getElementById('resultado').value =
-        resultado.substring(0, resultado.length - 1);
-}
-
-function calcular()
-{
+    }
+        function calcular(){
     var resultado = document.getElementById('resultado').value;
     if (resultado)
     {
         document.getElementById('resultado').value = eval(resultado);
     }
-}
-</script>
+    }
+    function deletar(){
+    var resultado = document.getElementById('resultado').value;
+    document.getElementById('resultado').value =
+        resultado.substring(0, resultado.length - 1);
+    }
+        function raiz(){
+            let valor = document.getElementById('resultado').value
+    if (valor !== "") {
+        document.getElementById('resultado').value = Math.sqrt(Number(valor));
+    }
+        }
+        function invertesinal(num){
+            var numero = document.getElementById('resultado').value;
+            document.getElementById('resultado').value = numero * -1;
+        }
+        function aoquadrado(num){
+            var numero = document.getElementById('resultado').value;
+            document.getElementById('resultado').value = numero * numero;
+        }
+        //a partir daqui é a parada de escrever com o teclado
+        document.addEventListener("keydown", function (e){
+            const tecla = e.key
+            //números
+            if (!isNaN(tecla)){
+                insert(tecla);
+            }
+            //operadores
+            if (tecla === "+" || tecla==="-" || tecla === "*" || tecla === "/"){
+                insert(tecla);
+            }
+            //ponto
+            if (tecla === "."){
+                insert(".");
+            }
+            if (tecla === "Enter"){
+                e.preventDefault(); //evita comportamentos anormais
+                calcular();
+            } 
+            if (tecla === "Backspace"){
+                back();
+            }
+            if (tecla === "Escape"){
+                clean();
+            }
+        });
+        //acabou a parada de escrever com o teclado
 
+    </script>
 </body>
 </html>
